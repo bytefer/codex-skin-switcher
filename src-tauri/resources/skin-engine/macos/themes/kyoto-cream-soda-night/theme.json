@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "kyoto-cream-soda-night",
+  "name": "京都奶油苏打夜",
+  "brandSubtitle": "KYOTO CREAM SODA NIGHT",
+  "tagline": "薄荷苏打、樱雨夜路与暖光眨眼",
+  "statusText": "BUILT-IN THEME",
+  "quote": "KEEP THE NIGHT SWEET, BRIGHT, AND A LITTLE SPARKLY.",
+  "hero": "hero.png",
+  "background": "ambient-background.png",
+  "portrait": "portrait-card.png",
+  "builtin": true,
+  "order": 170,
+  "presentation": {
+    "profile": "immersive",
+    "tone": "light",
+    "copyAlign": "left",
+    "copyWidth": 42,
+    "heroPosition": "64% top",
+    "pagePosition": "64% center",
+    "previewPosition": "64% center"
+  },
+  "colors": {
+    "background": "#effbf7",
+    "panel": "#fbfffd",
+    "panelAlt": "rgba(251, 255, 253, .98)",
+    "accent": "#1a9a8b",
+    "accentAlt": "#0d6b69",
+    "secondary": "#e98e9c",
+    "highlight": "#f6bd69",
+    "text": "#19474c",
+    "muted": "#638384",
+    "line": "rgba(25, 71, 76, .15)"
+  }
+}

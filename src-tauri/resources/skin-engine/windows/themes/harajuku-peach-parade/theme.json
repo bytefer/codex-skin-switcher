@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "harajuku-peach-parade",
+  "name": "原宿蜜桃巡游",
+  "brandSubtitle": "HARAJUKU PEACH PARADE",
+  "tagline": "蜜桃晨光、气球心愿与元气比耶",
+  "statusText": "BUILT-IN THEME",
+  "quote": "MAKE ROOM FOR A LITTLE MORE JOY.",
+  "hero": "hero.png",
+  "background": "ambient-background.png",
+  "portrait": "portrait-card.png",
+  "builtin": true,
+  "order": 180,
+  "presentation": {
+    "profile": "immersive",
+    "tone": "light",
+    "copyAlign": "left",
+    "copyWidth": 42,
+    "heroPosition": "64% top",
+    "pagePosition": "64% center",
+    "previewPosition": "64% center"
+  },
+  "colors": {
+    "background": "#fff6f1",
+    "panel": "#fffdfb",
+    "panelAlt": "rgba(255, 253, 251, .98)",
+    "accent": "#f17e89",
+    "accentAlt": "#c84e68",
+    "secondary": "#75aee2",
+    "highlight": "#f4bf65",
+    "text": "#643d53",
+    "muted": "#967082",
+    "line": "rgba(100, 61, 83, .15)"
+  }
+}

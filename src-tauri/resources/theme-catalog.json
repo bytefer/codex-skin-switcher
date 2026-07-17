@@ -1,0 +1,55 @@
+{
+  "version": 2,
+  "themes": [
+    {
+      "id": "kyoto-cream-soda-night",
+      "name": { "zh-CN": "京都奶油苏打夜", "en-US": "Kyoto Cream Soda Night" },
+      "subtitle": { "zh-CN": "KYOTO CREAM SODA NIGHT", "en-US": "KYOTO CREAM SODA NIGHT" },
+      "tagline": { "zh-CN": "薄荷苏打、樱雨夜路与暖光眨眼", "en-US": "Mint soda, a cherry-blossom night street, and a warm-light wink." },
+      "tone": "light",
+      "accent": "#1a9a8b",
+      "order": 100,
+      "previewPath": "/themes/builtin/kyoto-cream-soda-night/preview.jpg"
+    },
+    {
+      "id": "harajuku-peach-parade",
+      "name": { "zh-CN": "原宿蜜桃巡游", "en-US": "Harajuku Peach Parade" },
+      "subtitle": { "zh-CN": "HARAJUKU PEACH PARADE", "en-US": "HARAJUKU PEACH PARADE" },
+      "tagline": { "zh-CN": "蜜桃晨光、气球心愿与元气比耶", "en-US": "Peach morning light, balloon wishes, and a bright peace sign." },
+      "tone": "light",
+      "accent": "#f17e89",
+      "order": 101,
+      "previewPath": "/themes/builtin/harajuku-peach-parade/preview.jpg"
+    },
+    {
+      "id": "paper-kite-atelier",
+      "name": { "zh-CN": "纸境夜航", "en-US": "Paper Kite Atelier" },
+      "subtitle": { "zh-CN": "PAPER KITE ATELIER", "en-US": "PAPER KITE ATELIER" },
+      "tagline": { "zh-CN": "暖象牙纸、午夜靛蓝与微光纸鸢", "en-US": "Warm ivory paper, midnight indigo, and luminous paper kites." },
+      "tone": "light",
+      "accent": "#e8683b",
+      "order": 102,
+      "previewPath": "/themes/builtin/paper-kite-atelier/preview.jpg"
+    },
+    {
+      "id": "berry-star-candy-town",
+      "name": { "zh-CN": "莓糖星町", "en-US": "Berry Star Candy Town" },
+      "subtitle": { "zh-CN": "BERRY STAR CANDY TOWN", "en-US": "BERRY STAR CANDY TOWN" },
+      "tagline": { "zh-CN": "草莓霓虹、星糖魔杖与粉云游乐园", "en-US": "Strawberry neon, a star-candy wand, and a pink-cloud funfair." },
+      "tone": "light",
+      "accent": "#ec4274",
+      "order": 103,
+      "previewPath": "/themes/builtin/berry-star-candy-town/preview.jpg"
+    },
+    {
+      "id": "mint-moon-jelly-aquarium",
+      "name": { "zh-CN": "薄荷月海水族馆", "en-US": "Mint Moon Jelly Aquarium" },
+      "subtitle": { "zh-CN": "MINT MOON JELLY AQUARIUM", "en-US": "MINT MOON JELLY AQUARIUM" },
+      "tagline": { "zh-CN": "薄荷月光、玻璃海与水母提灯", "en-US": "Mint moonlight, a glass sea, and a jellyfish lantern." },
+      "tone": "light",
+      "accent": "#18a6ba",
+      "order": 104,
+      "previewPath": "/themes/builtin/mint-moon-jelly-aquarium/preview.jpg"
+    }
+  ]
+}

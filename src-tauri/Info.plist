@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSAppleEventsUsageDescription</key>
+  <string>Codex Skin Switcher needs permission to quit and reopen Codex only when you choose “Uninstall and Restore Codex”, so it can safely remove the Dream Skin layer.</string>
+  <key>NSUserNotificationUsageDescription</key>
+  <string>Codex Skin Switcher uses notifications to report Dream Skin install and theme-apply results.</string>
+</dict>
+</plist>

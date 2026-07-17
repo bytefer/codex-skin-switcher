@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "mint-moon-jelly-aquarium",
+  "name": "薄荷月海水族馆",
+  "brandSubtitle": "MINT MOON JELLY AQUARIUM",
+  "tagline": "薄荷月光、玻璃海与水母提灯",
+  "statusText": "BUILT-IN THEME",
+  "quote": "LET YOUR NEXT IDEA GLOW WITH THE TIDE.",
+  "hero": "hero.png",
+  "background": "ambient-background.png",
+  "portrait": "portrait-card.png",
+  "builtin": true,
+  "order": 160,
+  "presentation": {
+    "profile": "immersive",
+    "tone": "light",
+    "copyAlign": "left",
+    "copyWidth": 42,
+    "heroPosition": "64% center",
+    "pagePosition": "64% center",
+    "previewPosition": "64% center"
+  },
+  "colors": {
+    "background": "#ecfbfc",
+    "panel": "#f8ffff",
+    "panelAlt": "rgba(248, 255, 255, .98)",
+    "accent": "#18a6ba",
+    "accentAlt": "#0b6e91",
+    "secondary": "#776fc4",
+    "highlight": "#f2b8db",
+    "text": "#133a58",
+    "muted": "#5f8299",
+    "line": "rgba(19, 58, 88, .15)"
+  }
+}

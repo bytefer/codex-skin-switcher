@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "paper-kite-atelier",
+  "name": "纸境夜航",
+  "brandSubtitle": "PAPER KITE ATELIER",
+  "tagline": "暖象牙纸、午夜靛蓝与微光纸鸢",
+  "statusText": "BUILT-IN THEME",
+  "quote": "FOLD A LITTLE LIGHT INTO THE NEXT IDEA.",
+  "hero": "hero.png",
+  "background": "ambient-background.png",
+  "portrait": "portrait-card.png",
+  "builtin": true,
+  "order": 140,
+  "presentation": {
+    "profile": "immersive",
+    "tone": "light",
+    "copyAlign": "left",
+    "copyWidth": 42,
+    "heroPosition": "64% center",
+    "pagePosition": "64% center",
+    "previewPosition": "64% center"
+  },
+  "colors": {
+    "background": "#f6f0df",
+    "panel": "#fffaf0",
+    "panelAlt": "rgba(255, 250, 240, .98)",
+    "accent": "#e8683b",
+    "accentAlt": "#b94a34",
+    "secondary": "#268d8b",
+    "highlight": "#e7bd58",
+    "text": "#20284a",
+    "muted": "#687081",
+    "line": "rgba(32, 40, 74, .16)"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "codex-skin-switcher",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "pnpm check:skin-versions && tsc && vite build",
+    "check:skin-versions": "node scripts/check-skin-versions.mjs",
+    "preview": "vite preview",
+    "tauri": "tauri dev",
+    "tauri:macos": "tauri build --config src-tauri/tauri.macos.conf.json",
+    "tauri:windows": "tauri build --config src-tauri/tauri.windows.conf.json",
+    "package:test": "tauri build --debug",
+    "package:release": "tauri build",
+    "package:test:macos": "tauri build --debug --config src-tauri/tauri.macos.conf.json",
+    "package:release:macos": "tauri build --config src-tauri/tauri.macos.conf.json",
+    "package:test:windows": "tauri build --debug --config src-tauri/tauri.windows.conf.json",
+    "package:release:windows": "tauri build --config src-tauri/tauri.windows.conf.json"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-dialog": "^2",
+    "@tauri-apps/plugin-opener": "^2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.6.0",
+    "typescript": "~5.8.3",
+    "vite": "^7.0.4",
+    "@tauri-apps/cli": "^2"
+  }
+}

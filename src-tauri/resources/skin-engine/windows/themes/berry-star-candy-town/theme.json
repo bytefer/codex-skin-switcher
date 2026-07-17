@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "berry-star-candy-town",
+  "name": "莓糖星町",
+  "brandSubtitle": "BERRY STAR CANDY TOWN",
+  "tagline": "草莓霓虹、星糖魔杖与粉云游乐园",
+  "statusText": "BUILT-IN THEME",
+  "quote": "MAKE EVERY BRIGHT IDEA A LITTLE SWEETER.",
+  "hero": "hero.png",
+  "background": "ambient-background.png",
+  "portrait": "portrait-card.png",
+  "builtin": true,
+  "order": 150,
+  "presentation": {
+    "profile": "immersive",
+    "tone": "light",
+    "copyAlign": "left",
+    "copyWidth": 42,
+    "heroPosition": "64% center",
+    "pagePosition": "64% center",
+    "previewPosition": "64% center"
+  },
+  "colors": {
+    "background": "#fff0f4",
+    "panel": "#fff9fb",
+    "panelAlt": "rgba(255, 249, 251, .98)",
+    "accent": "#ec4274",
+    "accentAlt": "#b82d59",
+    "secondary": "#8e70d6",
+    "highlight": "#f7c95c",
+    "text": "#51203b",
+    "muted": "#8e6278",
+    "line": "rgba(81, 32, 59, .15)"
+  }
+}
