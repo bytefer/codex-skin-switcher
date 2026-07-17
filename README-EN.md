@@ -143,9 +143,3 @@ pnpm build
 ## Disclaimer
 
 This is an unofficial open-source tool provided “as is,” without warranties of any kind, express or implied. By using it, you understand and assume the risks arising from theme injection, third-party software updates, differences in runtime environments, or asset usage. Please comply with the applicable Codex terms and independently verify your rights to use and redistribute theme images, portraits, trademarks, and other materials. The project authors and contributors are not liable for any direct or indirect loss resulting from use of this project.
-
-## QQ Community
-
-Join our QQ group to share usage tips, theme creations, and compatibility feedback. 
-
-![Codex Skin Switcher QQ Group](assets/qq-group.jpg)
