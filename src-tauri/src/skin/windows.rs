@@ -639,6 +639,44 @@ fn launch_injector(r: &Runtime, port: u16, theme_id: Option<&str>) -> Result<u32
     .map_err(|e| e.to_string())?;
     Ok(child.id())
 }
+
+fn set_active_theme_id(theme_id: &str) -> Result<(), String> {
+    let path = state_path()?;
+    let mut state: Value = serde_json::from_str(
+        &fs::read_to_string(&path).map_err(|_| {
+            "Windows Dream Skin is missing its engine state. Reinstall the engine before applying a theme."
+                .to_string()
+        })?,
+    )
+    .map_err(|_| "Windows Dream Skin engine state is invalid. Reinstall the engine before applying a theme.".to_string())?;
+    let object = state
+        .as_object_mut()
+        .ok_or_else(|| "Windows Dream Skin engine state is invalid. Reinstall the engine before applying a theme.".to_string())?;
+    object.insert("activeThemeId".into(), Value::String(theme_id.into()));
+    let temporary = path.with_extension(format!("new-{}", std::process::id()));
+    let previous = path.with_extension(format!("previous-{}", std::process::id()));
+    if temporary.exists() {
+        fs::remove_file(&temporary).map_err(|error| error.to_string())?;
+    }
+    if previous.exists() {
+        fs::remove_file(&previous).map_err(|error| error.to_string())?;
+    }
+    fs::write(
+        &temporary,
+        format!(
+            "{}\n",
+            serde_json::to_string_pretty(&state).map_err(|error| error.to_string())?
+        ),
+    )
+    .map_err(|error| error.to_string())?;
+    fs::rename(&path, &previous).map_err(|error| error.to_string())?;
+    if let Err(error) = fs::rename(&temporary, &path) {
+        let _ = fs::rename(&previous, &path);
+        return Err(error.to_string());
+    }
+    fs::remove_file(previous).map_err(|error| error.to_string())
+}
+
 #[tauri::command]
 fn get_skin_status() -> Result<SkinStatus, String> {
     let selected_id = read_state().and_then(|state| state.active_theme_id);
@@ -753,8 +791,12 @@ fn install_theme(app: tauri::AppHandle, theme_id: String) -> Result<InstallResul
     if !valid_theme_id(&theme_id) {
         return Err("Invalid theme identifier.".into());
     };
-    install_builtin_themes(&bundled(&app)?.join("themes"))?;
     let source = themes_root()?.join(&theme_id);
+    if !source.is_dir() {
+        // Seed a missing built-in pack on first use. Once the library exists,
+        // avoid recopying every large built-in artwork pack for each switch.
+        install_builtin_themes(&bundled(&app)?.join("themes"))?;
+    }
     let (validated_id, name) = validate_theme_package(&source)?;
     if validated_id != theme_id {
         return Err("Theme package validation failed.".into());
@@ -784,7 +826,7 @@ fn install_theme(app: tauri::AppHandle, theme_id: String) -> Result<InstallResul
             ),
         });
     }
-    let runtime = match runtime(port) {
+    let _runtime = match runtime(port) {
         Ok(runtime) => runtime,
         Err(_) => {
             return Ok(InstallResult {
@@ -797,16 +839,11 @@ fn install_theme(app: tauri::AppHandle, theme_id: String) -> Result<InstallResul
             });
         }
     };
-    sync_theme_library(&engine()?)?;
-    if let Some(pid) = state.and_then(|state| state.injector_pid) {
-        let _ = Command::new("taskkill.exe")
-            .args(["/PID", &pid.to_string(), "/T", "/F"])
-            .status();
-    }
-    // The long-lived watcher owns injection and artwork delivery. Restart it
-    // with the selected theme instead of running a second synchronous CDP
-    // client that can block the Tauri command while Codex is still rendering.
-    launch_injector(&runtime, port, Some(&theme_id))?;
+    // The watcher reads this state and reinjects the selected pack in-place.
+    // Avoid copying every artwork file and restarting the watcher for every
+    // selection: both operations can make the desktop command appear frozen on
+    // Windows while large PNG assets are being replaced.
+    set_active_theme_id(&theme_id)?;
     Ok(InstallResult {
         theme_id,
         theme_name: name.clone(),

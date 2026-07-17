@@ -5,6 +5,7 @@
   const CONTROLS_ID = "codex-dream-skin-controls";
   const STORAGE_KEY = "codex-dream-skin-theme";
   const ART_REQUEST_MARKER = "__CODEX_DREAM_SKIN_ART_REQUEST__";
+  const ART_BINDING = "__CODEX_DREAM_SKIN_ART_BINDING__";
   const SKIN_VERSION = __DREAM_SKIN_VERSION_JSON__;
   const themes = Array.isArray(themeCatalog?.themes) ? themeCatalog.themes : [];
   const themeById = new Map(themes.map((theme) => [theme.id, theme]));
@@ -168,8 +169,16 @@
     if (artThemeId === theme.id || pendingArtRequest?.themeId === theme.id) return;
     const requestId = `${Date.now().toString(36)}-${(++artRequestSequence).toString(36)}`;
     pendingArtRequest = { requestId, themeId: theme.id };
+    const request = JSON.stringify({ requestId, themeId: theme.id });
     try {
-      console.debug(ART_REQUEST_MARKER, JSON.stringify({ requestId, themeId: theme.id }));
+      // Runtime.addBinding is reliable on Windows CDP sessions. Keep the
+      // console path as a fallback for an already-open renderer from an older
+      // injector, which does not yet have the binding registered.
+      if (typeof globalThis[ART_BINDING] === "function") {
+        globalThis[ART_BINDING](request);
+      } else {
+        console.debug(ART_REQUEST_MARKER, request);
+      }
     } catch {
       pendingArtRequest = null;
     }

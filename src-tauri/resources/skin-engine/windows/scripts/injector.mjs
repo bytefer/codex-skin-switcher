@@ -10,10 +10,12 @@ const bundledThemesRoot = path.join(root, "themes");
 const stateRoot = process.env.LOCALAPPDATA
   ? path.join(process.env.LOCALAPPDATA, "CodexDreamSkin")
   : null;
+const statePath = stateRoot ? path.join(stateRoot, "state.json") : null;
 const persistedThemesRoot = stateRoot ? path.join(stateRoot, "themes") : null;
 const themeCacheRoot = stateRoot ? path.join(stateRoot, "theme-cache") : null;
 const themeCacheCatalogPath = themeCacheRoot ? path.join(themeCacheRoot, "catalog.json") : null;
 const ART_REQUEST_MARKER = "__CODEX_DREAM_SKIN_ART_REQUEST__";
+const ART_BINDING = "__CODEX_DREAM_SKIN_ART_BINDING__";
 const supportedVisualProfiles = new Set(["standard", "immersive"]);
 
 const requiredPaletteKeys = [
@@ -175,6 +177,22 @@ async function resolveThemesRoot() {
     }
   }
   return bundledThemesRoot;
+}
+
+async function readSelectedThemeId() {
+  if (!statePath) return undefined;
+  try {
+    const state = JSON.parse((await fs.readFile(statePath, "utf8")).replace(/^\uFEFF/, ""));
+    const themeId = state?.activeThemeId;
+    if (themeId === null || themeId === undefined) return null;
+    return typeof themeId === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(themeId)
+      ? themeId
+      : null;
+  } catch {
+    // State is written by the desktop process. Preserve the current skin while
+    // a transient partial write is being replaced.
+    return undefined;
+  }
 }
 
 async function loadThemeCatalog(themeRoot = null) {
@@ -622,12 +640,10 @@ async function applyToSession(session, payload) {
   return session.evaluate(payload);
 }
 
-async function provideThemeArt(session, artAssets, params) {
-  if (params.type !== "debug" || params.args?.[0]?.value !== ART_REQUEST_MARKER ||
-      typeof params.args?.[1]?.value !== "string") return;
+async function provideThemeArt(session, artAssets, requestText, executionContextId) {
   let request;
   try {
-    request = JSON.parse(params.args[1].value);
+    request = JSON.parse(requestText);
   } catch {
     return;
   }
@@ -651,7 +667,7 @@ async function provideThemeArt(session, artAssets, params) {
   };
   const result = await session.send("Runtime.evaluate", {
     expression: `globalThis.__CODEX_DREAM_SKIN_STATE__?.provideArt(${JSON.stringify(delivery)})`,
-    contextId: params.executionContextId,
+    contextId: executionContextId,
     awaitPromise: true,
     returnByValue: true,
     userGesture: false,
@@ -665,9 +681,21 @@ async function provideThemeArt(session, artAssets, params) {
   }
 }
 
-function attachArtProvider(session, artAssets) {
+async function attachArtProvider(session, getArtAssets) {
+  // A Runtime binding avoids depending on console-event delivery, which is
+  // intermittent for background Windows Store renderer targets. The console
+  // listener remains as a compatibility fallback during engine upgrades.
+  await session.send("Runtime.addBinding", { name: ART_BINDING });
+  session.on("Runtime.bindingCalled", (params) => {
+    if (params.name !== ART_BINDING || typeof params.payload !== "string") return;
+    provideThemeArt(session, getArtAssets(), params.payload, params.executionContextId).catch((error) => {
+      if (!session.closed) console.error(`[dream-skin] artwork delivery failed: ${error.message}`);
+    });
+  });
   session.on("Runtime.consoleAPICalled", (params) => {
-    provideThemeArt(session, artAssets, params).catch((error) => {
+    if (params.type !== "debug" || params.args?.[0]?.value !== ART_REQUEST_MARKER ||
+        typeof params.args?.[1]?.value !== "string") return;
+    provideThemeArt(session, getArtAssets(), params.args[1].value, params.executionContextId).catch((error) => {
       if (!session.closed) console.error(`[dream-skin] artwork delivery failed: ${error.message}`);
     });
   });
@@ -819,7 +847,7 @@ async function runOneShot(options) {
     for (const { target, session, probe } of connected) {
       try {
         let application = null;
-        if (bundle) attachArtProvider(session, bundle.artAssets);
+        if (bundle) await attachArtProvider(session, () => bundle.artAssets);
         if (options.mode === "remove") await removeFromSession(session);
         else if (options.mode === "once") application = await applyToSession(session, bundle.payload);
         if (options.mode === "once") {
@@ -855,25 +883,35 @@ async function runOneShot(options) {
 
 async function acquireWatchLock(port) {
   const lockPath = `\\\\.\\pipe\\codex-dream-skin-injector-${port}`;
-  const server = net.createServer((socket) => socket.destroy());
-  await new Promise((resolve, reject) => {
-    const onError = (error) => {
-      server.removeListener("listening", onListening);
-      if (error?.code === "EADDRINUSE") {
-        reject(new Error(`Another Dream Skin injector is already watching port ${port}.`));
-      } else {
-        reject(error);
-      }
-    };
-    const onListening = () => {
-      server.removeListener("error", onError);
-      resolve();
-    };
-    server.once("error", onError);
-    server.once("listening", onListening);
-    server.listen(lockPath);
-  });
-  return server;
+  const deadline = Date.now() + 5000;
+  let lastError = null;
+  while (Date.now() < deadline) {
+    const server = net.createServer((socket) => socket.destroy());
+    try {
+      await new Promise((resolve, reject) => {
+        const onError = (error) => {
+          server.removeListener("listening", onListening);
+          reject(error);
+        };
+        const onListening = () => {
+          server.removeListener("error", onError);
+          resolve();
+        };
+        server.once("error", onError);
+        server.once("listening", onListening);
+        server.listen(lockPath);
+      });
+      return server;
+    } catch (error) {
+      try { server.close(); } catch {}
+      lastError = error;
+      if (error?.code !== "EADDRINUSE") throw error;
+      // Windows can keep a just-terminated injector's named pipe briefly, so
+      // wait for it to be released during engine recovery or replacement.
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+  }
+  throw new Error(`Another Dream Skin injector is already watching port ${port}: ${lastError?.message ?? "lock timeout"}`);
 }
 
 async function runWatch(options) {
@@ -901,7 +939,8 @@ async function runWatch(options) {
 
   try {
     identityAnchor = await connectBrowserIdentityAnchor(options.port, options.browserId);
-    const bundle = await loadInjectionBundle(options.forcedThemeId);
+    let selectedThemeId = options.forcedThemeId ?? await readSelectedThemeId() ?? null;
+    let bundle = await loadInjectionBundle(selectedThemeId);
     while (!stopping) {
       if (identityAnchor.closed) {
         console.error("[dream-skin] original CDP browser identity closed; watcher is stopping instead of reconnecting");
@@ -941,6 +980,29 @@ async function runWatch(options) {
         }
       }
 
+      if (!options.forcedThemeId) {
+        const nextThemeId = await readSelectedThemeId();
+        if (nextThemeId !== undefined && nextThemeId !== selectedThemeId) {
+          try {
+            const nextBundle = await loadInjectionBundle(nextThemeId);
+            selectedThemeId = nextThemeId;
+            bundle = nextBundle;
+            for (const [id, session] of sessions) {
+              try {
+                await applyToSession(session, bundle.payload);
+              } catch (error) {
+                console.error(`[dream-skin] live theme update failed for ${id}: ${error.message}`);
+                session.close();
+                sessions.delete(id);
+              }
+            }
+            console.log(`[dream-skin] active theme ${selectedThemeId ?? bundle.bundleId}`);
+          } catch (error) {
+            console.error(`[dream-skin] selected theme update rejected: ${error.message}`);
+          }
+        }
+      }
+
       for (const target of targets) {
         if (identityAnchor.closed) break;
         if (sessions.has(target.id)) continue;
@@ -957,7 +1019,7 @@ async function runWatch(options) {
             continue;
           }
 
-          attachArtProvider(session, bundle.artAssets);
+          await attachArtProvider(session, () => bundle.artAssets);
           let lastReinjectErrorLogAt = 0;
           session.on("Page.loadEventFired", () => {
             setTimeout(() => applyToSession(session, bundle.payload).catch((error) => {
