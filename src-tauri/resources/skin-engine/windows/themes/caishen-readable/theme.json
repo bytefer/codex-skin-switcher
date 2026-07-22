@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "caishen-readable",
+  "name": "财神可读阁",
+  "brandSubtitle": "CAISHEN READABLE",
+  "tagline": "浅金留白、柔和财神与清晰工作面板",
+  "statusText": "BUILT-IN THEME",
+  "quote": "SHIP CALM, KEEP THE GOLD QUIET.",
+  "hero": "hero.png",
+  "background": "ambient-background.png",
+  "portrait": "portrait-card.png",
+  "builtin": true,
+  "order": 190,
+  "presentation": {
+    "profile": "immersive",
+    "tone": "light",
+    "copyAlign": "left",
+    "copyWidth": 44,
+    "heroPosition": "66% center",
+    "pagePosition": "66% center",
+    "previewPosition": "66% center"
+  },
+  "colors": {
+    "background": "#fff4e4",
+    "panel": "#fffaf2",
+    "panelAlt": "rgba(255, 250, 242, .98)",
+    "accent": "#d89b45",
+    "accentAlt": "#b66238",
+    "secondary": "#68a18c",
+    "highlight": "#f2c66d",
+    "text": "#3a2720",
+    "muted": "#8b6958",
+    "line": "rgba(129, 85, 40, .16)"
+  }
+}
