@@ -50,6 +50,16 @@
       "accent": "#18a6ba",
       "order": 104,
       "previewPath": "/themes/builtin/mint-moon-jelly-aquarium/preview.jpg"
+    },
+    {
+      "id": "caishen-readable",
+      "name": { "zh-CN": "财神可读阁", "en-US": "Caishen Readable" },
+      "subtitle": { "zh-CN": "CAISHEN READABLE", "en-US": "CAISHEN READABLE" },
+      "tagline": { "zh-CN": "浅金留白、柔和财神与清晰工作面板", "en-US": "Soft gold, calm whitespace, and readable working panels." },
+      "tone": "light",
+      "accent": "#d89b45",
+      "order": 105,
+      "previewPath": "/themes/builtin/caishen-readable/preview.jpg"
     }
   ]
 }
